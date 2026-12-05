@@ -13,10 +13,10 @@
   "main": "test.js",
   "dependencies": {
     "azure-devops-node-api": "^13.0.0",
-    "azure-pipelines-task-lib": "^4.13.0",
+    "azure-pipelines-task-lib": "^5.283.3",
     "fs": "0.0.1-security",
     "ncp": "^2.0.0",
-    "rimraf": "^5.0.7"
+    "rimraf": "^6.1.4"
   },
   "devDependencies": {
     "@types/node": "^20.14.2",
