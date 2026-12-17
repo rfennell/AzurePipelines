@@ -47,12 +47,12 @@ stages:
           extensionRoot: '$(ExtensionRoot)'
           taskName: 'XplatGenerateReleaseNotesTask'
 
-      - task: TfxInstaller@4
+      - task: TfxInstaller@5
         displayName: 'Install Tfx Tool'
         inputs:
-          version: 'v0.8.x'
+          version: 'builtin'
 
-      - task: ms-devlabs.vsts-developer-tools-build-tasks.package-extension-build-task.PackageVSTSExtension@4
+      - task: PackageAzureDevOpsExtension@5
         displayName: 'Package and Publish Extension as a PROD Package '
         inputs:
           rootFolder: '$(ExtensionRoot)'

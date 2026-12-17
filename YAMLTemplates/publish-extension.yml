@@ -8,14 +8,15 @@ parameters:
   type: string
 
 steps:  
-- task: TfxInstaller@4
+- task: TfxInstaller@5
   inputs:
-    version: 'v0.8.x'
+    version: 'builtin'
 
-- task: ms-devlabs.vsts-developer-tools-build-tasks.publish-extension-build-task.PublishExtension@4
+- task: PublishAzureDevOpsExtension@5
   displayName: 'Publish Extension'
   inputs:
-    connectedServiceName: 'Azure DevOps Marketplace (Work MSA)'
+    connectTo: 'AzureRM'
+    connectedServiceNameAzureRM: 'ado-marketplace'
     fileType: vsix
     vsixFile: '${{parameters.vsixPath}}'
     extensionTag: '${{parameters.extensionTag}}'
