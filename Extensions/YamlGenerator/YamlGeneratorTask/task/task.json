@@ -73,6 +73,10 @@
     "Node20_1": {
       "target": "Generate-YAMLDocumentation.js",
       "argumentFormat": ""
+    },
+    "Node24": {
+      "target": "Generate-YAMLDocumentation.js",
+      "argumentFormat": ""
     }
   }
 }
