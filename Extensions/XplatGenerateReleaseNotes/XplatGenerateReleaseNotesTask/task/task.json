@@ -461,7 +461,7 @@
       "target": "GenerateReleaseNotes.js",
       "argumentFormat": ""
   },
-    "Node24_1": {
+    "Node24": {
       "target": "GenerateReleaseNotes.js",
       "argumentFormat": ""
   }
