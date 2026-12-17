@@ -52,13 +52,13 @@ stages:
         displayName: 'Extract patch from build number'
 
       # version all the task in the extension
-      - task: qetza.replacetokens.replacetokens-task.replacetokens@6
+      - task: qetza.replacetokens.replacetokens-task.replacetokens@7
         displayName: 'Setting the version for tasks in extension WikiUpdaterTask'
         inputs:
           rootDirectory: '$(Build.SourcesDirectory)/$(ExtensionRoot)'
           targetFiles: 'WikiUpdaterTask\\WikiUpdaterTaskV3\\**\\task.json'
         
-      - task: qetza.replacetokens.replacetokens-task.replacetokens@6
+      - task: qetza.replacetokens.replacetokens-task.replacetokens@7
         displayName: 'Setting the version for tasks in extension WikiFolderUpdaterTaskV3'
         inputs:
           rootDirectory: '$(Build.SourcesDirectory)/$(ExtensionRoot)'
@@ -86,16 +86,10 @@ stages:
           extensionRoot: '$(ExtensionRoot)\WikiFolderUpdaterTask'
           taskName: 'WikiFolderUpdaterTaskV3'
 
-      - task: TfxInstaller@4
-        displayName: 'Install Tfx Tool'
-        inputs:
-          version: 'v0.8.x'
-
-      - task: ms-devlabs.vsts-developer-tools-build-tasks.package-extension-build-task.PackageVSTSExtension@3
-        displayName: 'Package and Publish Extension as a PROD Package '
-        inputs:
-          rootFolder: '$(ExtensionRoot)'
-          outputPath: '$(Build.ArtifactStagingDirectory)\\$(artifactLocationName)'
+      - template: ..\..\YAMLTemplates\package-extension.yml
+        parameters:
+          rootFolder: '$(Build.SourcesDirectory)/$(ExtensionRoot)'
+          outputPath: '$(Build.ArtifactStagingDirectory)/$(artifactLocationName)'
           publisherId: '$(PublisherID)'
           extensionId: '$(ExtensionID)'
           extensionVersion: '$(Build.BuildNumber)'
