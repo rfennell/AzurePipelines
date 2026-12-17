@@ -56,7 +56,7 @@ stages:
           extensionRoot: '$(ExtensionRoot)'
           taskName: 'XmlFileUpdateTask'
 
-      - task: PowerShell@1
+      - task: PowerShell@2
         displayName: 'PowerShell Script - fix spaces in path'
         inputs:
           scriptType: inlineScript
