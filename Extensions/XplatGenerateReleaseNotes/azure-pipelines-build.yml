@@ -47,21 +47,22 @@ stages:
           extensionRoot: '$(ExtensionRoot)'
           taskName: 'XplatGenerateReleaseNotesTask'
 
-      - task: TfxInstaller@5
-        displayName: 'Install Tfx Tool'
+      - task: AzureCLI@3
+        displayName: 'Package and Publish Extension as a PROD Package'
         inputs:
-          version: 'builtin'
-
-      - task: PackageAzureDevOpsExtension@5
-        displayName: 'Package and Publish Extension as a PROD Package '
-        inputs:
-          rootFolder: '$(ExtensionRoot)'
-          outputPath: '$(Build.ArtifactStagingDirectory)\\$(artifactLocationName)'
-          publisherId: '$(PublisherID)'
-          extensionId: '$(ExtensionID)'
-          extensionVersion: '$(Build.BuildNumber)'
-          updateTasksVersion: true
-          extensionVisibility: public
+          connectionType: 'azureDevOps'
+          azureDevOpsServiceConnection: 'ado-marketplace'
+          scriptType: 'pscore'
+          scriptLocation: 'scriptPath'
+          scriptPath: '$(Build.SourcesDirectory)/YAMLTemplates/PackageAndPublishAzureDevOpsExtension.ps1'
+        env:
+          EXTENSION_ROOT: '$(Build.SourcesDirectory)/$(ExtensionRoot)'
+          OUTPUT_PATH: '$(Build.ArtifactStagingDirectory)/$(artifactLocationName)'
+          PUBLISHER_ID: '$(PublisherID)'
+          EXTENSION_ID: '$(ExtensionID)'
+          EXTENSION_VERSION: '$(Build.BuildNumber)'
+          UPDATE_TASKS_VERSION: 'true'
+          EXTENSION_VISIBILITY: 'public'
 
       - task: CopyFiles@2
         displayName: 'Copy Docs'

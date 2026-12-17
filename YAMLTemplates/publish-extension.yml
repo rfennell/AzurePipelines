@@ -8,18 +8,15 @@ parameters:
   type: string
 
 steps:  
-- task: TfxInstaller@5
+- task: AzureCLI@3
+  displayName: 'Publish extension to Marketplace'
   inputs:
-    version: 'builtin'
-
-- task: PublishAzureDevOpsExtension@5
-  displayName: 'Publish Extension'
-  inputs:
-    connectTo: 'AzureRM'
-    connectedServiceNameAzureRM: 'ado-marketplace'
-    fileType: vsix
-    vsixFile: '${{parameters.vsixPath}}'
-    extensionTag: '${{parameters.extensionTag}}'
-    updateTasksVersion: false
-    extensionVisibility: ${{parameters.extensionVisibility}}    
- 
+    connectionType: 'azureDevOps'
+    azureDevOpsServiceConnection: 'ado-marketplace'
+    scriptType: 'pscore'
+    scriptLocation: 'scriptPath'
+    scriptPath: '$(Build.SourcesDirectory)/YAMLTemplates/PublishAzureDevOpsExtension.ps1'
+  env:
+    PUBLISH_VSIX: '${{parameters.vsixPath}}'
+    EXTENSION_TAG: '${{parameters.extensionTag}}'
+    EXTENSION_VISIBILITY: '${{parameters.extensionVisibility}}'
