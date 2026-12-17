@@ -54,7 +54,7 @@ stages:
           azureDevOpsServiceConnection: 'ado-marketplace'
           scriptType: 'pscore'
           scriptLocation: 'scriptPath'
-          scriptPath: '$(Build.SourcesDirectory)/YAMLTemplates/PackageAndPublishAzureDevOpsExtension.ps1'
+          scriptPath: '$(Build.SourcesDirectory)/YAMLTemplates/PackageAzureDevOpsExtension.ps1'
         env:
           EXTENSION_ROOT: '$(Build.SourcesDirectory)/$(ExtensionRoot)'
           OUTPUT_PATH: '$(Build.ArtifactStagingDirectory)/$(artifactLocationName)'

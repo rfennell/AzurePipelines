@@ -65,11 +65,11 @@ if ($env:UPDATE_TASKS_VERSION -eq 'true') {
     }
 }
 
-$overridePath = Join-Path $env:AGENT_TEMPDIRECTORY "$([guid]::NewGuid().ToString()).json"
 $overrides = @{
     version = $extensionVersion
     public = ($env:EXTENSION_VISIBILITY -eq 'public')
 }
+$overridePath = Join-Path $env:AGENT_TEMPDIRECTORY "$([guid]::NewGuid().ToString()).json"
 $overrides | ConvertTo-Json -Compress | Set-Content -LiteralPath $overridePath -Encoding utf8NoBOM
 
 npm install --global tfx-cli
@@ -77,33 +77,26 @@ if ($LASTEXITCODE -ne 0) {
     throw "Installing tfx-cli failed with exit code $LASTEXITCODE."
 }
 
-$token = az account get-access-token --resource '499b84ac-1321-427f-aa17-267ca6975798' --query accessToken --output tsv
-if ($LASTEXITCODE -ne 0 -or [string]::IsNullOrWhiteSpace($token)) {
-    throw 'Unable to get an Azure DevOps access token from the service connection.'
-}
-Write-Host "##vso[task.setsecret]$token"
-
-tfx extension publish `
+tfx extension create `
     --root $rootFolder `
     --publisher $publisherId `
     --extension-id $extensionId `
     --output-path $outputPath `
     --overrides-file $overridePath `
-    --service-url 'https://marketplace.visualstudio.com' `
-    --auth-type pat `
-    --token $token
+    --json `
+    --no-color
 if ($LASTEXITCODE -ne 0) {
-    throw "tfx extension publish failed with exit code $LASTEXITCODE."
+    throw "tfx extension create failed with exit code $LASTEXITCODE."
 }
 
 if (Test-Path -LiteralPath $outputPath -PathType Leaf) {
-    $publishedVsix = $outputPath
+    $generatedVsix = $outputPath
 }
 else {
-    $publishedVsix = Join-Path $outputPath "$publisherId.$extensionId-$extensionVersion.vsix"
+    $generatedVsix = Join-Path $outputPath "$publisherId.$extensionId-$extensionVersion.vsix"
 }
-if (-not (Test-Path -LiteralPath $publishedVsix -PathType Leaf)) {
-    throw "The published VSIX was not found at the expected output path: $publishedVsix"
+if (-not (Test-Path -LiteralPath $generatedVsix -PathType Leaf)) {
+    throw "The generated VSIX was not found at the expected output path: $generatedVsix"
 }
 
-Write-Host "##vso[task.setvariable variable=Extension.OutputPath]$publishedVsix"
+Write-Host "##vso[task.setvariable variable=Extension.OutputPath]$generatedVsix"
