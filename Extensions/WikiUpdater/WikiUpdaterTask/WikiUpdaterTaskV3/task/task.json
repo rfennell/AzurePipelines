@@ -307,6 +307,10 @@
       "target": "GitWikiTask.js",
       "argumentFormat": ""
     }
-
+,
+    "Node24": {
+      "target": "GitWikiTask.js",
+      "argumentFormat": ""
+    }
   }
 }
