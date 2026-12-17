@@ -123,7 +123,7 @@ steps:
       }
       Write-Host "##vso[task.setsecret]$token"
 
-      tfx extension publish --vsix $publishVsix --service-url 'https://marketplace.visualstudio.com' --auth-type pat --token $token
+      tfx extension publish --vsix $publishVsix --service-url 'https://marketplace.visualstudio.com' --auth-type pat --token $token --no-wait-validation
       if ($LASTEXITCODE -ne 0) {
           throw "tfx extension publish failed with exit code $LASTEXITCODE."
       }
