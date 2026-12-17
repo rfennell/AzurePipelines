@@ -49,6 +49,11 @@
       "target": "ArtifactDescriptionTask.js",
       "argumentFormat": ""
     }
+    ,
+    "Node24": {
+      "target": "ArtifactDescriptionTask.js",
+      "argumentFormat": ""
+    }
 
   }
 }
