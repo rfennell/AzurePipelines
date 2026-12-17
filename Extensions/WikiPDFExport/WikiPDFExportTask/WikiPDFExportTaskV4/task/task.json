@@ -180,5 +180,10 @@
       "target": "WikiPDFExportTask.js",
       "argumentFormat": ""
     }
-  }
+     ,
+    "Node24": {
+      "target": "WikiPDFExportTask.js",
+      "argumentFormat": ""
+    }
+ }
 }
