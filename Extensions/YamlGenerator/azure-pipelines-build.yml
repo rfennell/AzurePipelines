@@ -49,16 +49,10 @@ stages:
           extensionRoot: '$(ExtensionRoot)'
           taskName: 'YamlGeneratorTask'
 
-      - task: TfxInstaller@4
-        displayName: 'Install Tfx Tool'
-        inputs:
-          version: 'v0.8.x'
-
-      - task: ms-devlabs.vsts-developer-tools-build-tasks.package-extension-build-task.PackageVSTSExtension@3
-        displayName: 'Package and Publish Extension as a PROD Package '
-        inputs:
-          rootFolder: '$(ExtensionRoot)'
-          outputPath: '$(Build.ArtifactStagingDirectory)\\$(artifactLocationName)'
+      - template: ..\..\YAMLTemplates\package-extension.yml
+        parameters:
+          rootFolder: '$(Build.SourcesDirectory)/$(ExtensionRoot)'
+          outputPath: '$(Build.ArtifactStagingDirectory)/$(artifactLocationName)'
           publisherId: '$(PublisherID)'
           extensionId: '$(ExtensionID)'
           extensionVersion: '$(Build.BuildNumber)'
