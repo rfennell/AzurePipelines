@@ -460,6 +460,10 @@
     "Node20_1": {
       "target": "GenerateReleaseNotes.js",
       "argumentFormat": ""
+  },
+    "Node24": {
+      "target": "GenerateReleaseNotes.js",
+      "argumentFormat": ""
   }
   }
 }
