@@ -48,6 +48,10 @@
     "Node20_1": {
       "target": "Sarif2JUnitConverter.js",
       "argumentFormat": ""
+    },
+    "Node24": {
+      "target": "Sarif2JUnitConverter.js",
+      "argumentFormat": ""
     }
   }
 }
