@@ -155,7 +155,7 @@ stages:
       timeoutInMinutes: 0
       environment: 'Azure DevOps Marketplace (FileUtilities)'
       pool:
-        vmImage: 'windows-2019'
+        vmImage: 'windows-latest'
         #name: default
       strategy:
         runOnce:
