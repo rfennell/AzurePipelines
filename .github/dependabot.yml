@@ -1,12 +1,12 @@
 version: 2
 updates:
-  - package-ecosystem: "npm" 
-    directory: "/Extensions/ArtifactDescription/ArtifactDescriptionTask" 
+  - package-ecosystem: "npm"
+    directory: "/Extensions/ArtifactDescription/ArtifactDescriptionTask"
     schedule:
       interval: "weekly"
     groups:
-      dev-dependencies:
-        patterns: 
+      artifact-description:
+        patterns:
           - "*"
 
   - package-ecosystem: "npm"
@@ -17,84 +17,84 @@ updates:
     schedule:
       interval: "weekly"
     groups:
-      dev-dependencies:
+      build-updating:
         group-by: dependency-name
         patterns:
           - "*"
 
-  - package-ecosystem: "npm" 
-    directory: "/Extensions/FileUtilities/XmlFileUpdateTask" 
+  - package-ecosystem: "npm"
+    directory: "/Extensions/FileUtilities/XmlFileUpdateTask"
     schedule:
       interval: "weekly"
     groups:
-      dev-dependencies:
+      file-utilities:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "npm"
+    directory: "/Extensions/Sarif2JUnitConverter/Sarif2JUnitConverterTask"
+    schedule:
+      interval: "weekly"
+    groups:
+      sarif-to-junit:
+        patterns:
+          - "*"
+
+  - package-ecosystem: "npm"
+    directories:
+      - "/Extensions/Versioning/VersionAndroidManifest"
+      - "/Extensions/Versioning/VersionIOSPlistManifest"
+      - "/Extensions/Versioning/VersionJSONFileTask"
+      - "/Extensions/Versioning/VersionAngularFileTask"
+      - "/Extensions/Versioning/VersionDotNetCoreAssembliesTask"
+    schedule:
+      interval: "weekly"
+    groups:
+      versioning:
         group-by: dependency-name
         patterns:
           - "*"
 
-  - package-ecosystem: "npm" 
-    directory:
-      - "/Extensions/Versioning/VersionAndroidManifest" 
-      - "/Extensions/Versioning/VersionIOSPlistManifest" 
-      - "/Extensions/Versioning/VersionJSONFileTask" 
-      - "/Extensions/Versioning/VersionAngularFileTask" 
-      - "/Extensions/Versioning/VersionDotNetCoreAssembliesTask" 
+  - package-ecosystem: "npm"
+    directories:
+      - "/Extensions/WikiPDFExport/WikiPDFExportTask/WikiPDFExportTaskV3"
+      - "/Extensions/WikiPDFExport/WikiPDFExportTask/WikiPDFExportTaskV4"
     schedule:
       interval: "weekly"
     groups:
-      dev-dependencies:
+      wiki-pdf-export:
         group-by: dependency-name
         patterns:
           - "*"
 
-  - package-ecosystem: "npm" 
-    directory: 
-      - "/Extensions/WikiPDFExport/WikiPDFExportTask" tTask" 
+  - package-ecosystem: "npm"
+    directories:
+      - "/Extensions/WikiUpdater/WikiFolderUpdaterTask/WikiFolderUpdaterTaskV2"
+      - "/Extensions/WikiUpdater/WikiFolderUpdaterTask/WikiFolderUpdaterTaskV3"
+      - "/Extensions/WikiUpdater/WikiUpdaterTask/WikiUpdaterTaskV2"
+      - "/Extensions/WikiUpdater/WikiUpdaterTask/WikiUpdaterTaskV3"
     schedule:
       interval: "weekly"
     groups:
-      dev-dependencies:
+      wiki-updater:
         group-by: dependency-name
         patterns:
           - "*"
 
-  - package-ecosystem: "npm" 
-    directory:
-      - "/Extensions/WikiUpdater/WikiFolderUpdaterTask" 
-      - "/Extensions/WikiUpdater/WikiUpdaterTask" 
+  - package-ecosystem: "npm"
+    directory: "/Extensions/XplatGenerateReleaseNotes/XplatGenerateReleaseNotesTask"
     schedule:
       interval: "weekly"
     groups:
-      dev-dependencies:
-        group-by: dependency-name
+      xplat-generate-release-notes:
         patterns:
           - "*"
 
-  - package-ecosystem: "npm" 
-    directory: "/Extensions/XplatGenerateReleaseNotes/XplatGenerateReleaseNotesTask" 
+  - package-ecosystem: "npm"
+    directory: "/Extensions/YamlGenerator/YamlGeneratorTask"
     schedule:
       interval: "weekly"
     groups:
-      dev-dependencies:
-        group-by: dependency-name
-        patterns:
-          - "*"
-
-  - package-ecosystem: "npm" 
-    directory: "/Extensions/YamlGenerator/YamlGeneratorTask" 
-    schedule:
-      interval: "weekly"
-    groups:
-      dev-dependencies:
-        group-by: dependency-name
-        patterns:
-          - "*"
-  - package-ecosystem: "npm" 
-    directory: "/Extensions/Sarif2JUnitConverter/Sarif2JUnitConverterTask" 
-    schedule:
-      interval: "weekly"
-    groups:
-      dev-dependencies:
-        group-by: dependency-name
+      yaml-generator:
         patterns:
           - "*"
