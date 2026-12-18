@@ -8,30 +8,21 @@ updates:
       dev-dependencies:
         patterns: 
           - "*"
-  - package-ecosystem: "npm" 
-    directory: "/Extensions/BuildUpdating/BuildRetensionTask" 
+
+  - package-ecosystem: "npm"
+    directories:
+      - "/Extensions/BuildUpdating/BuildRetensionTask"
+      - "/Extensions/BuildUpdating/BuildVariableTask"
+      - "/Extensions/BuildUpdating/GetBuildDefinitionVariableValueTask"
     schedule:
       interval: "weekly"
     groups:
       dev-dependencies:
-        patterns: 
+        group-by: dependency-name
+        patterns:
           - "*"
-  - package-ecosystem: "npm" 
-    directory: "/Extensions/BuildUpdating/BuildVariableTask" 
-    schedule:
-      interval: "weekly"
-    groups:
-      dev-dependencies:
-        patterns: 
-          - "*"
-  - package-ecosystem: "npm" 
-    directory: "/Extensions/BuildUpdating/GetBuildDefinitionVariableValueTask" 
-    schedule:
-      interval: "weekly"
-    groups:
-      dev-dependencies:
-        patterns: 
-          - "*"
+
+
 #  - package-ecosystem: "npm" 
 #    directory: "/Extensions/FileUtilities/XmlFileUpdateTaskk" 
 #    schedule:

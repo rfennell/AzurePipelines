@@ -111,6 +111,12 @@
       "argumentFormat": "",
       "workingDirectory": "$(currentDirectory)"
     }
+    ,
+    "Node24": {
+      "target": "$(currentDirectory)/BuildVariableTask.js",
+      "argumentFormat": "",
+      "workingDirectory": "$(currentDirectory)"
+    }
 
   }
 }
