@@ -90,6 +90,12 @@
       "argumentFormat": "",
       "workingDirectory": "$(currentDirectory)"
     }
+    ,
+    "Node24": {
+      "target": "$(currentDirectory)/BuildRetensionTask.js",
+      "argumentFormat": "",
+      "workingDirectory": "$(currentDirectory)"
+    }
 
   }
 }
