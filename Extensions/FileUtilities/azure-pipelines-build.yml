@@ -44,7 +44,7 @@ stages:
         - DotNetFramework
       steps:
       # version all the task in the extension
-      - task: qetza.replacetokens.replacetokens-task.replacetokens@3
+      - task: qetza.replacetokens.replacetokens-task.replacetokens@7
         displayName: 'Setting the version for tasks in extension'
         inputs:
           rootDirectory: '$(Build.SourcesDirectory)/$(ExtensionRoot)'
@@ -56,27 +56,21 @@ stages:
           extensionRoot: '$(ExtensionRoot)'
           taskName: 'XmlFileUpdateTask'
 
-      - task: PowerShell@1
+      - task: PowerShell@2
         displayName: 'PowerShell Script - fix spaces in path'
         inputs:
-          scriptType: inlineScript
+          targetType: 'inline'
           workingFolder: '$(ExtensionRoot)\XmlFileUpdateTask\task\node_modules'
-          inlineScript: |
+          script: |
             dir -recurse | where {-Not $_.PsIscontainer -AND $_.name -match " "} | foreach { 
             $New=$_.name.Replace(" ","_")
             Rename-Item -path $_.Fullname -newname $New -passthru
             }
 
-      - task: TfxInstaller@4
-        displayName: 'Install Tfx Tool'
-        inputs:
-          version: 'v0.8.x'
-
-      - task: ms-devlabs.vsts-developer-tools-build-tasks.package-extension-build-task.PackageVSTSExtension@3
-        displayName: 'Package and Publish Extension as a PROD Package '
-        inputs:
-          rootFolder: '$(ExtensionRoot)'
-          outputPath: '$(Build.ArtifactStagingDirectory)\\$(artifactLocationName)'
+      - template: ..\..\YAMLTemplates\package-extension.yml
+        parameters:
+          rootFolder: '$(Build.SourcesDirectory)/$(ExtensionRoot)'
+          outputPath: '$(Build.ArtifactStagingDirectory)/$(artifactLocationName)'
           publisherId: '$(PublisherID)'
           extensionId: '$(ExtensionID)'
           extensionVersion: '$(Build.BuildNumber)'
@@ -161,7 +155,7 @@ stages:
       timeoutInMinutes: 0
       environment: 'Azure DevOps Marketplace (FileUtilities)'
       pool:
-        vmImage: 'windows-2019'
+        vmImage: 'windows-latest'
         #name: default
       strategy:
         runOnce:
