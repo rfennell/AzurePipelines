@@ -125,6 +125,10 @@
     "Node20_1": {
      "target": "ApplyVersionToJSONFile.js",
      "argumentFormat": ""
+   },
+    "Node24": {
+     "target": "ApplyVersionToJSONFile.js",
+     "argumentFormat": ""
    }
   }
 }
