@@ -145,6 +145,10 @@
     "Node20_1": {
      "target": "ApplyVersionToAssemblies.js",
      "argumentFormat": ""
+   },
+    "Node24": {
+     "target": "ApplyVersionToAssemblies.js",
+     "argumentFormat": ""
    }
   }
 }

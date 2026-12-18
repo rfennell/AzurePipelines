@@ -116,5 +116,10 @@
      "target": "ApplyVersionToAngularFile.js",
      "argumentFormat": ""
    }
+   ,
+    "Node24": {
+     "target": "ApplyVersionToAngularFile.js",
+     "argumentFormat": ""
+   }
   }
 }
