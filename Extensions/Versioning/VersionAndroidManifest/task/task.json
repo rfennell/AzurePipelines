@@ -131,5 +131,10 @@
      "target": "ApplyVersionToManifest.js",
      "argumentFormat": ""
    }
+   ,
+    "Node24": {
+     "target": "ApplyVersionToManifest.js",
+     "argumentFormat": ""
+   }
   }
 }
