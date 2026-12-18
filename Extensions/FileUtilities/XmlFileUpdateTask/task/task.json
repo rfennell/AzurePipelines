@@ -75,6 +75,10 @@
     "Node20_1": {
      "target": "FileUpdate.js",
      "argumentFormat": ""
+   },
+    "Node24": {
+     "target": "FileUpdate.js",
+     "argumentFormat": ""
    }
   }
 }
