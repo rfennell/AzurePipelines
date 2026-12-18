@@ -59,7 +59,7 @@ stages:
       - task: PowerShell@2
         displayName: 'PowerShell Script - fix spaces in path'
         inputs:
-          scriptType: 'inline'
+          targetType: 'inline'
           workingFolder: '$(ExtensionRoot)\XmlFileUpdateTask\task\node_modules'
           inlineScript: |
             dir -recurse | where {-Not $_.PsIscontainer -AND $_.name -match " "} | foreach { 
