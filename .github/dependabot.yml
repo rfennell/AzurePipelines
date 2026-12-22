@@ -18,7 +18,6 @@ updates:
       interval: "weekly"
     groups:
       build-updating:
-        group-by: dependency-name
         patterns:
           - "*"
 
@@ -51,7 +50,6 @@ updates:
       interval: "weekly"
     groups:
       versioning:
-        group-by: dependency-name
         patterns:
           - "*"
 
@@ -62,7 +60,6 @@ updates:
       interval: "weekly"
     groups:
       wiki-pdf-export:
-        group-by: dependency-name
         patterns:
           - "*"
 
@@ -74,7 +71,6 @@ updates:
       interval: "weekly"
     groups:
       wiki-updater:
-        group-by: dependency-name
         patterns:
           - "*"
 
