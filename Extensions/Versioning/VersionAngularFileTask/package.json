@@ -20,7 +20,7 @@
   },
   "devDependencies": {
     "@types/node": "^17.0.13",
-    "fs-extra": "^11.2.0",
+    "fs-extra": "^11.4.1",
     "rimraf": "^5.0.5",
     "ts-loader": "^9.5.1",
     "ts-node": "^3.3.0",
