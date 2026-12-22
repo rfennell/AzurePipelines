@@ -21,7 +21,7 @@
   "devDependencies": {
     "@types/node": "^20.11.30",
     "fs-extra": "^11.2.0",
-    "rimraf": "^5.0.5",
+    "rimraf": "^6.1.5",
     "ts-loader": "^9.5.1",
     "ts-node": "^10.9.2",
     "tslint": "^6.1.3",
