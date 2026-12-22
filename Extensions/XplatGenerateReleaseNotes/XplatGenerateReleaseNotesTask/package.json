@@ -14,29 +14,29 @@
   "description": "XPlatGenerateReleaseNotesTask",
   "main": "GenerateReleaseNotes.js",
   "dependencies": {
-    "@types/q": "^1.5.5",
+    "@types/q": "^1.5.8",
     "@types/xmldom": "^0.1.34",
-    "azure-devops-node-api": "^12.5.0",
-    "azure-pipelines-task-lib": "^4.1.0",
+    "azure-devops-node-api": "^17.0.2",
+    "azure-pipelines-task-lib": "^5.283.3",
     "fs": "^0.0.1-security",
     "handlebars": "^4.7.7",
     "handlebars-helpers": "^0.10.0",
     "minimist": "^1.2.7",
     "ncp": "^2.0.0",
-    "typed-rest-client": "^1.8.11"
+    "typed-rest-client": "^3.1.3"
   },
   "devDependencies": {
     "@types/chai": "^4.3.4",
     "@types/mocha": "^10.0.6",
-    "@types/node": "^20.11.28",
-    "chai": "^4.3.7",
-    "fs-extra": "^11.2.0",
-    "mocha": "^10.3.0",
+    "@types/node": "^26.6.12",
+    "chai": "^6.3.0",
+    "fs-extra": "^11.4.1",
+    "mocha": "^12.0.3",
     "mocha-junit-reporter": "^2.2.1",
-    "rimraf": "^5.0.5",
+    "rimraf": "^6.1.5",
     "ts-node": "^10.9.2",
-    "tslint": "^5.20.1",
-    "typescript": "^5.4.2"
+    "tslint": "^6.1.3",
+    "typescript": "^7.1.2"
   },
   "author": "Richard Fennell",
   "license": "MIT"
