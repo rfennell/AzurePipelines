@@ -19,7 +19,7 @@
     "ncp": "^2.0.0"
   },
   "devDependencies": {
-    "@types/node": "^20.11.30",
+    "@types/node": "^26.6.12",
     "fs-extra": "^11.2.0",
     "rimraf": "^5.0.5",
     "ts-loader": "^9.5.1",
