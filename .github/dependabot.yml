@@ -57,7 +57,6 @@ updates:
 
   - package-ecosystem: "npm"
     directories:
-      - "/Extensions/WikiPDFExport/WikiPDFExportTask/WikiPDFExportTaskV3"
       - "/Extensions/WikiPDFExport/WikiPDFExportTask/WikiPDFExportTaskV4"
     schedule:
       interval: "weekly"
@@ -69,9 +68,7 @@ updates:
 
   - package-ecosystem: "npm"
     directories:
-      - "/Extensions/WikiUpdater/WikiFolderUpdaterTask/WikiFolderUpdaterTaskV2"
       - "/Extensions/WikiUpdater/WikiFolderUpdaterTask/WikiFolderUpdaterTaskV3"
-      - "/Extensions/WikiUpdater/WikiUpdaterTask/WikiUpdaterTaskV2"
       - "/Extensions/WikiUpdater/WikiUpdaterTask/WikiUpdaterTaskV3"
     schedule:
       interval: "weekly"
