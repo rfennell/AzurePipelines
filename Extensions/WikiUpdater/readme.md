@@ -129,7 +129,7 @@ const remote = `https://${user}:${password}@${repo}`;
 or the Header in the form
 
 ```
-extraHeaders = [`-c http.extraheader=AUTHORIZATION: bearer ${password}`];
+extraHeaders = ["-c", `http.extraheader=AUTHORIZATION: bearer ${password}`];
 ```
 
 In general, the former (default) should be used for Azure DevOps Services and GitHub, for latter for Azure DevOps Server/TFS (via the `InjectExtraHeader` set to true)
