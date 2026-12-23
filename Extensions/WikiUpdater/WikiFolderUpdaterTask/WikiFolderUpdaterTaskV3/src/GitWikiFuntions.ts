@@ -116,9 +116,9 @@ export async function UpdateGitWikiFolder(
     if (injectExtraHeader) {
         remote = `${protocol}://${repo}`;
         logremote = remote;
-        extraHeaders = [`-c http.extraheader=AUTHORIZATION: bearer ${password}`];
+        extraHeaders = ["-c", `http.extraheader=AUTHORIZATION: bearer ${password}`];
         if (sslBackend) {
-            extraHeaders.push(`-c http.sslbackend=${sslBackend}`);
+            extraHeaders.push("-c", `http.sslbackend=${sslBackend}`);
             logInfo(`Injecting http.sslbackend configuration using parameter -c http.sslbackend=${sslBackend}`);
         }
         logInfo(`Injecting the authentication via the clone command using paramter -c http.extraheader='AUTHORIZATION: bearer ***'`);
