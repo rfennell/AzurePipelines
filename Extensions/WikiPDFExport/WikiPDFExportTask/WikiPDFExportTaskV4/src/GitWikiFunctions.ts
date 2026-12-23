@@ -1,4 +1,4 @@
-import simpleGit, { SimpleGit, CleanOptions } from "simple-git";
+import { simpleGit, SimpleGit, CleanOptions } from "simple-git";
 import * as fs from "fs";
 import * as rimraf from "rimraf";
 import * as path from "path";
