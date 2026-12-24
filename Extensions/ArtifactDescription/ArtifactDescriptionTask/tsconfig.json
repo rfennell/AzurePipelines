@@ -2,6 +2,7 @@
     "compilerOptions": {
         "target": "ES6",
         "module": "commonjs",
+        "esModuleInterop": true,
          "moduleResolution": "node",
          "rootDirs": [
            "src/",

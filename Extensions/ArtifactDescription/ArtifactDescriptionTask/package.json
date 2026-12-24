@@ -27,7 +27,7 @@
     "jest": "^30.5.2",
     "jest-junit": "^17.0.0",
     "ts-jest": "^29.1.4",
-    "typescript": "^7.1.2"
+    "typescript": "^5.4.5"
 
   },
   "author": "Richard Fennell",
